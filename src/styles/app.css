@@ -1,0 +1,463 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--desk);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Shell: header on top, the screen in the middle, nothing else ---------- */
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+/* The page: one white column from the top of the window to the bottom, behind everything.
+   It is drawn on its own layer, so the header row above the text is part of the page too. */
+.shell::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(var(--paper-width), 100%);
+  transform: translateX(-50%);
+  background: var(--paper);
+  box-shadow: var(--paper-shadow);
+  z-index: 0;
+}
+
+/* A quick double click on a button or on empty space must not select the page. The lesson text
+   itself stays selectable: selecting a word is how translate and dictionary lookups work. */
+.header,
+.footer,
+.stage,
+.copy-button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.prose > * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.header {
+  position: relative;
+  z-index: 30;
+  flex: none;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  pointer-events: none;
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+.header-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.header-button:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Reader: the screen, then the Back / counter / Next bar ---------- */
+
+.reader {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Scrollbars in the page's own colors, so a dark page never shows a bright white bar. */
+.stage,
+.prose pre,
+.prose table {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.page {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 24px 24px 32px;
+}
+
+/* As wide as the text column, so its top line stays on the page. */
+.footer {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 12px 24px;
+  border-top: 1px solid var(--rule);
+  font-size: var(--size-ui);
+}
+
+.footer .nav-next {
+  justify-self: end;
+}
+
+.footer > :first-child {
+  justify-self: start;
+}
+
+.counter {
+  color: var(--muted);
+  font-size: var(--size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-button {
+  font: inherit;
+  font-size: var(--size-ui);
+  padding: 8px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.nav-button.nav-next {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.nav-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ---------- Lesson text ---------- */
+
+.prose h1 {
+  font-size: calc(1.9em * var(--heading-scale));
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0 0 0.4em;
+}
+
+.prose h2 {
+  font-size: calc(1.35em * var(--heading-scale));
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 0 0 0.8em;
+}
+
+.prose h2.is-continued {
+  color: var(--muted);
+}
+
+.prose p {
+  margin: 0 0 0.9em;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 0.9em;
+  padding-left: 1.4em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li > p {
+  margin: 0 0 0.5em;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--accent);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 1.6em 0;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: var(--size-code);
+  background: var(--surface);
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+}
+
+.prose pre {
+  font-size: var(--size-code);
+  line-height: 1.5;
+  background: var(--surface);
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.prose pre code {
+  font-size: inherit;
+  background: none;
+  padding: 0;
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--size-table);
+  line-height: 1.45;
+  margin: 0 0 1.1em;
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5em 0.7em;
+  border-bottom: 1px solid var(--rule);
+}
+
+.prose th {
+  font-weight: 600;
+  background: var(--surface);
+}
+
+/* Code blocks: a copy button that shows on hover, and always on screens where you copy things. */
+
+.code-block {
+  position: relative;
+  margin: 0 0 1em;
+}
+
+/* Sits on the block's top edge, so it never covers the end of a line. */
+.copy-button {
+  position: absolute;
+  top: -12px;
+  right: 10px;
+  font: inherit;
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 2px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+.code-block:hover .copy-button,
+.copy-button:focus-visible,
+.screen-see .copy-button,
+.screen-rep .copy-button {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .copy-button {
+    opacity: 1;
+  }
+}
+
+/* A plain quote: set apart by a bar in the chosen quote colour. */
+.prose blockquote {
+  margin: 0 0 1.1em;
+  padding: 0.1em 0 0.1em 1em;
+  border-left: 3px solid var(--quote-bar);
+  font-size: var(--size-quote);
+  color: var(--muted);
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Screens ---------- */
+
+.builds-on {
+  color: var(--muted);
+  font-style: italic;
+  font-size: var(--size-intro);
+  margin: 0 0 1.6em;
+}
+
+.done-when {
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  padding: 0.7em 1em;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Curious: a question the lesson leaves for you (CLAUDE.md §2.8). Quiet, and never mistaken for
+   the guess before a reveal. The copy button is always visible: the question is meant to be asked. */
+.curious {
+  position: relative;
+  margin: 0 0 1em;
+  padding: 0.7em 1em;
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  font-size: 0.95em;
+}
+
+.curious-label {
+  display: block;
+  margin-bottom: 0.15em;
+  font-size: var(--size-small);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.prose .curious p {
+  margin: 0;
+}
+
+.curious .copy-button {
+  opacity: 1;
+}
+
+/* The rep: a checklist you work through, not cards. */
+
+.check-item {
+  position: relative;
+  padding-left: 2em;
+}
+
+.check-item > input {
+  position: absolute;
+  left: 0;
+  top: 0.38em;
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.check-item.is-done > .check-body {
+  opacity: 0.5;
+}
+
+/* ---------- Drop zone: the first screen ---------- */
+
+.drop-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(480px, 100%);
+  padding: 56px 24px;
+  border: 2px dashed var(--rule);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 120ms, background 120ms, color 120ms;
+}
+
+.drop-zone:hover,
+.drop-zone:focus-visible,
+.drop-zone.is-over {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+
+.drop-zone.is-over {
+  background: var(--surface);
+}
+
+.drop-title {
+  font-size: 1.25em;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.drop-hint {
+  font-size: var(--size-ui);
+}
+
+.drop-error {
+  margin: 0;
+  font-size: var(--size-ui);
+  color: #b3261e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-button {
+    transition: none;
+  }
+}

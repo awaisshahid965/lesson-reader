@@ -1,0 +1,415 @@
+/* The settings screen keeps its own look: it never takes the reader's chosen colours.
+   Only the preview box does. */
+
+.settings {
+  --s-bg: #fffbfc;
+  --s-ink: #421d2b;
+  --s-soft: color-mix(in srgb, #421d2b 62%, #fffbfc);
+  --s-line: color-mix(in srgb, #421d2b 14%, #fffbfc);
+  --s-tint: color-mix(in srgb, #421d2b 6%, #fffbfc);
+
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--s-bg);
+  color: #2b1a20;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color-scheme: light;
+}
+
+.settings :focus-visible {
+  outline: 2px solid var(--s-ink);
+  outline-offset: 2px;
+}
+
+.settings-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--s-line);
+}
+
+.settings-header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--s-ink);
+}
+
+.settings-back {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--s-ink);
+  cursor: pointer;
+}
+
+.settings-back:hover {
+  background: var(--s-tint);
+}
+
+/* Portrait: preview fixed on top, settings scroll below it. */
+.settings-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-preview-wrap {
+  flex: none;
+  padding: 16px 16px 0;
+}
+
+.settings-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 16px 32px;
+}
+
+/* Landscape: preview left, settings right, each scrolling on its own. */
+.settings.is-landscape .settings-body {
+  flex-direction: row;
+}
+
+.settings.is-landscape .settings-preview-wrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.settings.is-landscape .settings-list {
+  flex: 1;
+  padding-top: 16px;
+}
+
+.settings-list > * {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Preview: the reader's own styles, inside a box ---------- */
+
+.settings-preview {
+  height: 260px;
+  overflow-y: auto;
+  padding: 16px 18px;
+  border: 1px solid var(--s-line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: var(--leading);
+  max-width: none;
+}
+
+.settings.is-landscape .settings-preview {
+  height: auto;
+  min-height: 260px;
+}
+
+.settings-preview > * {
+  max-width: none;
+}
+
+/* ---------- Sections ---------- */
+
+.settings-section + .settings-section {
+  margin-top: 24px;
+}
+
+.settings-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--s-ink);
+}
+
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stepper button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--s-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--s-ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.stepper-value {
+  min-width: 56px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-link {
+  align-self: flex-start;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--s-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.settings-note {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--s-soft);
+}
+
+.settings-warning {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #a1262f;
+}
+
+/* ---------- Fonts ---------- */
+
+.font-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.font-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.font-row.is-missing .font-choice {
+  color: var(--s-soft);
+  cursor: default;
+}
+
+.font-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.font-action progress {
+  width: 96px;
+  accent-color: var(--s-ink);
+}
+
+.settings input[type='radio'],
+.settings input[type='checkbox'] {
+  accent-color: var(--s-ink);
+}
+
+/* ---------- Colours ---------- */
+
+.swatch-group {
+  margin-bottom: 8px;
+}
+
+.swatch-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--s-soft);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--s-line);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08) inset;
+  cursor: pointer;
+}
+
+.swatch.is-selected {
+  outline: 3px solid var(--s-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Presets and rotation ---------- */
+
+.settings-radio,
+.settings-switch {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.settings-radio input {
+  margin-top: 3px;
+}
+
+.settings-switch {
+  justify-content: space-between;
+}
+
+.settings-option-title {
+  display: block;
+  font-weight: 600;
+  color: var(--s-ink);
+}
+
+.settings-option-text {
+  display: block;
+  font-size: 14px;
+  color: var(--s-soft);
+}
+
+.settings-switch input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  margin: 2px 0 0;
+  border-radius: 13px;
+  background: var(--s-line);
+  cursor: pointer;
+  transition: background 120ms;
+}
+
+.settings-switch input::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform 120ms;
+}
+
+.settings-switch input:checked {
+  background: var(--s-ink);
+}
+
+.settings-switch input:checked::after {
+  transform: translateX(18px);
+}
+
+/* ---------- Save ---------- */
+
+.settings-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin-top: 32px;
+}
+
+.settings-actions .settings-link {
+  align-self: center;
+}
+
+.settings-save {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--s-ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-save:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Discard dialog ---------- */
+
+.settings-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.settings-dialog {
+  width: min(360px, 100%);
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--s-bg);
+}
+
+.settings-dialog h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  color: var(--s-ink);
+}
+
+.settings-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-switch input,
+  .settings-switch input::after {
+    transition: none;
+  }
+}

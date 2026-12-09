@@ -1,0 +1,55 @@
+/* Every typography and color decision lives here. Change a value once and the whole reader follows. */
+
+:root {
+  --font-body: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Sizes, font and colours below are only first values: the reading settings set them on :root. */
+  --size-body: 19px;
+  --heading-scale: 1;
+  --size-intro: 17px;
+  --size-quote: 19px;
+  --size-table: 16px;
+  --size-ui: 16px; /* buttons and menu */
+  --size-small: 14px; /* counter, small labels */
+  --size-code: 15px; /* code blocks and text drawings, never wrapped */
+  --quote-bar: var(--rule);
+  --leading: 1.6; /* room between lines */
+  --column: 42rem; /* text column with its padding: about 60 characters per line */
+  --paper-width: 48rem; /* the white page the column sits on */
+
+  --header-height: 52px;
+
+  --desk: #faf8f3; /* around the page */
+  --paper: #ffffff; /* the page itself, full height */
+  --paper-shadow: 0 0 30px rgb(0 0 0 / 0.05); /* a little separation from the desk */
+  --surface: #f1ede4;
+  --text: #1f1f1f;
+  --muted: #6b675f;
+  --rule: #e2ddd2;
+  --accent: #2f6f5e;
+  --on-accent: #ffffff;
+  --backdrop: rgb(0 0 0 / 0.25);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Off-white on near-black: pure white on pure black glows and tires the eyes.
+       The page is a little lighter than the desk, the same way white paper is in light mode. */
+    --desk: #111215;
+    --paper: #1a1b1e;
+    --paper-shadow: none; /* a shadow can't be seen on a dark desk; the lighter page does the job */
+    --surface: #25272b;
+    --text: #e6e3dc;
+    --muted: #9a978f;
+    --rule: #2c2f34;
+    --accent: #7fc4ae;
+    --on-accent: #10231d;
+    --backdrop: rgb(0 0 0 / 0.5);
+
+    color-scheme: dark;
+  }
+}
+
